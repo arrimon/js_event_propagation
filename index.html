@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Propagation - বাংলায় শেখো</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <header class="hero">
+        <div class="badge">📚 JavaScript বাংলায়</div>
+        <h1>Event <span>Propagation</span><br>Bubbling & Capturing</h1>
+        <p>এই কনসেপ্টটা একটু মাথা ঘোরানো — কিন্তু একবার বুঝলে মনে থাকবে সারাজীবন!</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2 class="card-title"><span class="icon">🏠</span> প্রথমে একটা গল্প শোনো</h2>
+            <article>
+                <p>ধরো, তুমি তোমার বাড়ির <strong style="color:var(--color-parent);">উঠোনে</strong> দাঁড়িয়ে আছো। উঠোনের ভেতরে একটা <strong style="color:var(--color-form);">বারান্দা</strong>, আর বারান্দার ভেতরে একটা <strong style="color:var(--color-btn);">চেয়ার</strong>।</p>
+                <p>তুমি যদি চেয়ারে বসো — তাহলে কি শুধু চেয়ারেই বসলে? না! তুমি আসলে একসাথে উঠোনে, বারান্দায়, এবং চেয়ারে — তিনটাতেই আছো।</p>
+                
+                <div class="highlight-box">
+                    💡 JavaScript-এ Event Propagation ঠিক এইরকম। তুমি যখন একটা Button-এ Click করো — সেই Click শুধু Button জানে না। তার বাবা (Form), এবং দাদু (Parent div) — সবাই সেই Click-এর কথা জানতে পারে!
+                </div>
+            </article>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title"><span class="icon">🏗️</span> আমাদের HTML Structure</h2>
+            <div class="demo-area">
+                <div class="box-parent">
+                    <div class="box-label" style="color: var(--color-parent);">🟢 PARENT DIV</div>
+                    <div class="box-form">
+                        <div class="box-label" style="color: var(--color-form); margin-bottom: 15px;">🔵 FORM</div>
+                        <button class="box-btn">🟣 Click here (BUTTON)</button>
+                    </div>
+                </div>
+            </div>
+
+            <pre class="code-block"><code><span class="comment">// HTML structure is nested</span>
+&lt;<span class="tag">div</span> id=<span class="string">"parent"</span>&gt;
+  &lt;<span class="tag">form</span> id=<span class="string">"form"</span>&gt;
+    &lt;<span class="tag">button</span> id=<span class="string">"btn"</span>&gt;Click&lt;/<span class="tag">button</span>&gt;
+  &lt;/<span class="tag">form</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title"><span class="icon">🫧</span> Event Bubbling — নিচ থেকে উপরে</h2>
+            <p><strong>Bubbling</strong> মানে হলো "বুদবুদ ওঠা"। মাছের পুকুরে যেমন নিচে থেকে বুদবুদ উপরে উঠে আসে — Event-ও ঠিক তেমনি নিচ থেকে উপরে উঠতে থাকে।</p>
+            
+            <div class="steps">
+                <div class="step purple-bg">
+                    <span class="step-num" style="background:var(--color-btn);">1</span>
+                    <div class="step-text">🟣 <strong>Button</strong> — Click event এখানে শুরু হয়।</div>
+                </div>
+                <div class="arrow-down" style="text-align:center">⬆️</div>
+                <div class="step blue-bg">
+                    <span class="step-num" style="background:var(--color-form);">2</span>
+                    <div class="step-text">🔵 <strong>Form</strong> — Event এরপর এখানে আসে।</div>
+                </div>
+                <div class="arrow-down" style="text-align:center">⬆️</div>
+                <div class="step green-bg">
+                    <span class="step-num" style="background:var(--color-parent);">3</span>
+                    <div class="step-text">🟢 <strong>Parent Div</strong> — শেষে এখানে আসে।</div>
+                </div>
+            </div>
+
+            <div class="highlight-box green">
+                ✅ <strong>মনে রাখো:</strong> Bubbling হলো JavaScript-এর <strong>Default</strong> behavior।
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title"><span class="icon">🎯</span> Event Capturing — উপর থেকে নিচে</h2>
+            <p><strong>Capturing</strong> হলো Bubbling-এর উল্টো। যেন উপর থেকে কেউ Diving করছে!</p>
+            
+            <div class="steps">
+                <div class="step green-bg">
+                    <span class="step-num" style="background:var(--color-parent);">1</span>
+                    <div class="step-text">🟢 <strong>Parent Div</strong> — উপর থেকে শুরু হয়।</div>
+                </div>
+                <div class="arrow-down" style="text-align:center">⬇️</div>
+                <div class="step purple-bg">
+                    <span class="step-num" style="background:var(--color-btn);">3</span>
+                    <div class="step-text">🟣 <strong>Button</strong> — শেষে Target-এ পৌঁছায়।</div>
+                </div>
+            </div>
+            
+            <div class="highlight-box blue">
+                🏊 Capturing চালু করতে <code>{ capture: true }</code> ব্যবহার করতে হয়।
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title"><span class="icon">⚖️</span> Bubbling vs Capturing</h2>
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>বিষয়</th>
+                        <th class="bubble-th">🫧 Bubbling</th>
+                        <th class="capture-th">🎯 Capturing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>দিক</td><td>নিচ → উপরে ⬆️</td><td>উপর → নিচে ⬇️</td></tr>
+                    <tr><td>Default?</td><td>✅ হ্যাঁ</td><td>❌ না</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title"><span class="icon">🎓</span> সহজ Summary</h2>
+            <div class="summary-box">
+                <ul>
+                    <li>✅ <strong>Propagation:</strong> Event ছড়িয়ে পড়া।</li>
+                    <li>✅ <strong>Bubbling:</strong> নিচ থেকে উপরে (Default)।</li>
+                    <li>✅ <strong>Capturing:</strong> উপর থেকে নিচে।</li>
+                    <li>✅ <strong>stopPropagation():</strong> Event থামিয়ে দেয়া।</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Made with ❤️ — JavaScript বাংলায় শেখো
+    </footer>
+
+</div>
+</body>
+</html>
